@@ -1,6 +1,8 @@
 import React from "react";
 import { useLoaderData, useParams } from "react-router";
 import { addToStoredDB } from "../../utility/addToDB";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 const BookDetails = () => {
   const { id } = useParams();
@@ -18,7 +20,17 @@ const BookDetails = () => {
     yearOfPublishing,
   } = singleBook;
 
+  const MySwal = withReactContent(Swal);
+
   const handleRead = (id) => {
+    MySwal.fire({
+      position: "top-end",
+      icon: "success",
+      title: "Marked as Read",
+      showConfirmButton: false,
+      timer: 1500,
+    });
+
     addToStoredDB(id);
   };
 
