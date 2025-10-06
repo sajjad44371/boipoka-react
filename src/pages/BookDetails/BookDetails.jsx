@@ -1,5 +1,6 @@
 import React from "react";
 import { useLoaderData, useParams } from "react-router";
+import { addToStoredDB } from "../../utility/addToDB";
 
 const BookDetails = () => {
   const { id } = useParams();
@@ -16,6 +17,10 @@ const BookDetails = () => {
     publisher,
     yearOfPublishing,
   } = singleBook;
+
+  const handleRead = (id) => {
+    addToStoredDB(id);
+  };
 
   return (
     <div className="flex justify-between items-center gap-5">
@@ -46,6 +51,15 @@ const BookDetails = () => {
                 {tag}
               </button>
             ))}
+          </div>
+          <div className="flex justify-start gap-5">
+            <button
+              onClick={() => handleRead(bookId)}
+              className="btn btn-neutral btn-outline"
+            >
+              Read
+            </button>
+            <button className="btn btn-active btn-info">Wishlist</button>
           </div>
         </div>
       </div>
